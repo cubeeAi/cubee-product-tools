@@ -2,6 +2,6 @@
 
 台灯使用 CLI 的 lamp 模板，创建步骤见[工具说明](../README.md)。在详情点击「放松」，等待模拟设备将亮度上报为 35%，回到卡片再打开设置核对结果。修改 src/detail.ts 里的阅读档位，递增版本号构建第二个 ZIP，分别使用 preview --zip 确认旧制品保持原行为。
 
-杯垫在 plate 目录执行 npm ci、npm run typecheck、npm test 和 npm run dev。通过设备设置调整饮水提醒和间隔，也可用详情的 45 分钟快捷项。灯环、计时和杯子检测均需设备实际支持。
+杯垫在 plate 目录执行 npm ci、npm run typecheck、npm test 和 npm run dev。通过设备设置调整饮水提醒和间隔，也可用详情的 45 分钟快捷项。灯环、计时和杯子检测均需设备实际支持。台灯在设备信息页追加只读分组，杯垫通过 `pages.deviceInfo` 自定义整个页面，使用 `sdk.close()` 返回，按读取权限隐藏杯子检测。
 
 在获授权的测试空间验证升级和回选。平台审批只对确切 ZIP 生效，后续版本须重新审核。

@@ -104,18 +104,23 @@ export async function buildProduct(directory, version) {
   const entry = JSON.stringify("./" + config.entry);
   const source = [
     "import { mount as start } from " + entry + ";",
+    "import * as product from " + entry + ";",
     "export * from " + entry + ";",
-    "export function mount(root,sdk){",
+    // 详情和产品注册页共用同一份内联样式，任一页抛错或卸载时都恢复容器。
+    "function withStyles(open){return (root,sdk)=>{",
     " const style=document.createElement('style');",
     " style.textContent='__CUBEE_COMPONENT_STYLES__';",
     " const previous=root.getAttribute('data-cubee-product');",
     " root.setAttribute('data-cubee-product','');",
     " if(style.textContent)document.head.append(style);",
     " function reset(){ style.remove(); if(previous===null)root.removeAttribute('data-cubee-product');else root.setAttribute('data-cubee-product',previous); }",
-    " try{ const dispose=start(root,sdk); if(typeof dispose!=='function') throw Error('mount 必须同步返回清理函数');",
+    " try{ const dispose=open(root,sdk); if(typeof dispose!=='function') throw Error('mount 必须同步返回清理函数');",
     " return ()=>{try{dispose()}finally{reset()}};",
     " }catch(error){reset();throw error}",
-    "}",
+    "}}",
+    "export const mount=withStyles(start);",
+    "const registry=product['pages'];",
+    "export const pages=Object.fromEntries(Object.entries(registry??{}).filter(([,open])=>typeof open==='function').map(([id,open])=>[id,withStyles(open)]));",
   ].join("\n");
   const result = await build({
     absWorkingDir: root, stdin: {contents:source, resolveDir:root, sourcefile:"mount.js"},

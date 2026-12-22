@@ -1,4 +1,5 @@
-import type {Mount} from "@cubee-slide/cubee-console-sdk";
+import type {Mount, ProductPages} from "@cubee-slide/cubee-console-sdk";
+import "./info.css";
 import {defineSettings} from "@cubee-slide/cubee-ui";
 
 export const settings=defineSettings({version:1,groups:[{title:"饮水提醒",items:[
@@ -33,4 +34,32 @@ export const mount:Mount=(root,sdk)=>{
   render();
   const stop=device.onPropertyChange(render);
   return ()=>{active=false;stop();root.replaceChildren();};
+};
+
+/** 独立信息页只依赖 SDK，名称与状态按当前会话更新，退出后移除监听。 */
+export const pages: ProductPages = {
+  deviceInfo(root, sdk) {
+    const panel=document.createElement("section");
+    panel.className="plate-info";
+    panel.innerHTML='<header><button type="button">返回</button><h1>设备信息</h1></header>'+
+      '<h2></h2><dl><dt>序列号</dt><dd></dd><dt>连接状态</dt><dd></dd><dt>杯子</dt><dd></dd></dl>';
+    const name=panel.querySelector("h2")!;
+    const [serial,online,cup]=Array.from(panel.querySelectorAll("dd"));
+    const button=panel.querySelector("button")!;
+    button.onclick=()=>sdk.close();
+    const render=()=>{
+      const info=sdk.device.getInfo();
+      name.textContent=info.name;
+      serial.textContent=info.deviceId;
+      online.textContent=info.online?"在线":"离线";
+      const state=sdk.device.getProperty("cupState");
+      cup.textContent=state==="PRESENT"?"有杯":state==="ABSENT"?"无杯":"尚未同步";
+      cup.hidden=!sdk.device.canRead("cupState");
+      cup.previousElementSibling!.toggleAttribute("hidden",cup.hidden);
+    };
+    render();
+    root.append(panel);
+    const off=sdk.device.onPropertyChange(render);
+    return ()=>{off();panel.remove();};
+  }
 };

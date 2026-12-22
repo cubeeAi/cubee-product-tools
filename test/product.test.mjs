@@ -158,3 +158,27 @@ test("传包网卡限制与一次性会话，拒绝错误凭据并以原字节�
   assert.deepEqual(await request(payload.token),[200,Buffer.from(artifact.zip)]);
   assert.equal(server.listening,false);
 });
+
+test("单品 ZIP 的信息页和其他页面独立挂载，退出和异常清理样式",async t=>{
+  const root=await project(t);
+  await writeFile(join(root,"src/style.css"),".lamp-info{color:red}");
+  await writeFile(join(root,"src/detail.ts"),`
+    import "./style.css";
+    export function mount(){return ()=>{}}
+    export const pages={deviceInfo(root,sdk){root.textContent=sdk.name;return ()=>{root.textContent=""}},effects(){throw Error("failed")}};
+  `);
+  const {files}=await buildProduct(root,"2.0.1");
+  const entry=await import("data:text/javascript;base64,"+Buffer.from(files["detail.js"]).toString("base64"));
+  const styles=new Set();
+  globalThis.document={createElement(){return {remove(){styles.delete(this)}}},head:{append(style){styles.add(style)}}};
+  t.after(()=>{delete globalThis.document;});
+  const node={getAttribute:()=>null,setAttribute(){},removeAttribute(){}};
+  const stop=entry.pages.deviceInfo(node,{name:"台灯"});
+  assert.match([...styles][0].textContent,/lamp-info/);
+  assert.equal(node.textContent,"台灯");
+  stop();
+  assert.equal(node.textContent,"");
+  assert.equal(styles.size,0);
+  assert.throws(()=>entry.pages.effects(node),/failed/);
+  assert.equal(styles.size,0);
+});

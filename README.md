@@ -5,7 +5,7 @@
 ## 创建台灯
 
 ```sh
-npm exec --package=@cubee-slide/cubee-product-tools@2.0.1 -- cubee-product create my-light --template lamp
+npm exec --package=@cubee-slide/cubee-product-tools@2.1.0 -- cubee-product create my-light --template lamp
 cd my-light
 npm ci
 npm run typecheck
@@ -13,7 +13,7 @@ npm test
 npm run dev
 ```
 
-打开 [本机预览](http://127.0.0.1:5188/)，切换卡片、详情和设置，查看模拟命令和设备上报。默认只监听本机，设置环境变量 PORT 可选择其他端口。修改源码、配置或模拟数据时自动更新，编译失败会保留上一份可用预览。只在桌面调试可信源码。也可使用 `--template blank` 创建无设备操作的最小工程。
+打开 [本机预览](http://127.0.0.1:5188/)，切换卡片、详情、设置和设备信息，查看模拟命令和设备上报。默认只监听本机，设置环境变量 PORT 可选择其他端口。修改源码、配置或模拟数据时自动更新，编译失败会保留上一份可用预览。只在桌面调试可信源码。也可使用 `--template blank` 创建无设备操作的最小工程。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -68,3 +68,27 @@ npm run product -- logout
 ## 工具仓库
 
 `npm ci` 后执行 `npm test`。独立预览宿主在 preview-host 中安装测试。台灯示例直接从 templates/lamp 创建，杯垫见 examples/plate。公共构建 API 从包根导入 buildProduct、readZip、writeProduct。浏览器只读清单校验使用子入口 /contract。
+
+## 发布设备信息和其他产品页
+
+产品入口仍须导出同步的 `mount(root, sdk)`。台灯模板演示了从同一入口导出 `deviceInfo` 只读分组，详见 [UI 声明](https://github.com/cubeeAi/cubee-ui#readme)。在预览中打开「设置 → 设备信息」，检查在线、离线、只读与缺测场景。
+
+若需自行编排整个页面，在入口导出 `pages`。每个键对应一个同步挂载函数，退出时返回的清理函数必须释放事件和视图。下例可以直接添加到已有的 TypeScript 入口。
+
+```ts
+import type {ProductPages} from "@cubee-slide/cubee-console-sdk"
+
+export const pages: ProductPages = {
+  deviceInfo(root, sdk) {
+    const button = document.createElement("button")
+    button.textContent = "返回 · " + sdk.device.getInfo().name
+    button.onclick = () => sdk.close()
+    root.append(button)
+    return () => button.remove()
+  }
+}
+```
+
+`pages.deviceInfo` 优先于只读声明，`pages.settings` 优先于设置分组。其他页面如 `pages.effects` 通过设置行 `{type:"productPage",pageId:"effects",label:"光效"}` 打开，或经授权调用 `sdk.system.navigate("product/effects")`。名称只使用字母、数字、下划线和连字符，禁止路径和原型方法名。详见 [SDK 页面契约](https://github.com/cubeeAi/cubee-console-sdk#readme)。
+
+页面与样式一同内联到 detail.js，无需新增清单字段。首次接入需要支持该契约的宿主，之后可单独构建、验包并按平台审核流程发布或回选单品 ZIP。旧包、缺失入口和装配失败仍可打开通用设备信息。系统操作由宿主校验，预览只记录模拟结果。

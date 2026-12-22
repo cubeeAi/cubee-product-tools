@@ -12,3 +12,5 @@
 .cubee-preview>details ol {max-height:180px;overflow:auto}
 .cubee-preview>.product {min-width:0;min-height:160px}
 .cubee-preview>.product>.cui-group {margin-block:12px}
+
+.cubee-preview>nav button {flex:1 0 auto}

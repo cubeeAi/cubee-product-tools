@@ -11,10 +11,12 @@
     "product":"cubee-product",
     "preview":"cubee-product preview"
   },
-  "dependencies":{"@cubee-slide/cubee-ui":"1.0.1"},
+  "dependencies":{
+    "@cubee-slide/cubee-ui":"1.2.0",
+    "@cubee-slide/cubee-console-sdk":"2.1.0"
+  },
   "devDependencies":{
-    "@cubee-slide/cubee-console-sdk":"2.0.0",
-    "@cubee-slide/cubee-preview-host":"2.0.0",
+    "@cubee-slide/cubee-preview-host":"2.1.0",
     "typescript":"5.9.3"
   }
 }

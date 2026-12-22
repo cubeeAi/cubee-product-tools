@@ -1,6 +1,6 @@
 import type {Mount} from "@cubee-slide/cubee-console-sdk";
 import "./lamp.css";
-export {settings} from "./settings";
+export {settings, deviceInfo} from "./settings";
 
 /** 详情示例将目标值与设备实际值分开显示，拖动完成才下发一次。 */
 export const mount:Mount=(root,sdk)=>{
