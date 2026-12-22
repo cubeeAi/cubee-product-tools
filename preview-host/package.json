@@ -1,0 +1,35 @@
+{
+  "name": "@cubee-slide/cubee-preview-host",
+  "version": "2.0.0",
+  "description": "Cubee 产品隔离预览器与模拟 SDK",
+  "license": "UNLICENSED",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cubeeAi/cubee-product-tools.git",
+    "directory": "preview-host"
+  },
+  "files": [
+    "dist/preview.js",
+    "README.md"
+  ],
+  "exports": {
+    "./preview.js": "./dist/preview.js"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test.mjs"
+  },
+  "devDependencies": {
+    "@cubee-slide/cubee-console-sdk": "2.0.0",
+    "@cubee-slide/cubee-ui": "1.0.1",
+    "esbuild": "0.25.12",
+    "jsdom": "26.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name":"cubee-product",
+  "private":true,
+  "version":"1.0.0",
+  "type":"module",
+  "scripts":{
+    "dev":"cubee-product dev",
+    "typecheck":"tsc --noEmit",
+    "test":"node --test tests/*.test.mjs",
+    "build":"cubee-product build",
+    "product":"cubee-product",
+    "preview":"cubee-product preview"
+  },
+  "dependencies":{"@cubee-slide/cubee-ui":"1.0.1"},
+  "devDependencies":{
+    "@cubee-slide/cubee-console-sdk":"2.0.0",
+    "@cubee-slide/cubee-preview-host":"2.0.0",
+    "typescript":"5.9.3"
+  }
+}

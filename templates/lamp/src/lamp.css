@@ -1,0 +1,12 @@
+.lamp-demo {padding:20px;border-radius:24px;background:var(--surface-group,#fff);color:var(--text-primary,#222b3a);font:17px/1.55 system-ui,sans-serif}
+.lamp-demo header,.lamp-demo>div {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.lamp-demo h2 {font-size:20px}
+.lamp-demo button {min-height:48px;padding-inline:16px;border:0;border-radius:12px;background:var(--brand-50,#e3f5f6);color:var(--action-text,#006b71);font:inherit;cursor:pointer}
+.lamp-demo>div button {flex:1}
+.lamp-demo button[aria-checked=true] {background:#006b71;color:white}
+.lamp-demo button:disabled {opacity:.58;cursor:default}
+.lamp-demo input {display:block;width:100%;margin:0;min-height:48px;accent-color:var(--action-text,#006b71)}
+.lamp-demo label {display:block;margin-top:20px}
+.lamp-demo output {float:right}
+.lamp-demo p {font-size:15px;color:var(--text-secondary,#62666d)}
+.lamp-demo [role=status] {min-height:24px;margin-bottom:0}

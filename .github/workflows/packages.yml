@@ -1,0 +1,21 @@
+name: 产品工具与预览宿主
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm --prefix preview-host ci
+      - run: npm --prefix preview-host test
+      - run: npm pack --dry-run
+      - run: node test/consume.mjs

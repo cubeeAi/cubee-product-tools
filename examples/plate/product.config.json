@@ -1,0 +1,10 @@
+{
+  "name":"plate","entry":"src/detail.ts",
+  "permissions":{"read":["cupState","reminderActive","reminderEnabled","reminderIntervalMinutes"],"write":["reminderEnabled","reminderIntervalMinutes"],"services":[],"events":[]},
+  "capabilities":{"required":[],"optional":[]},
+  "card":{"icon":"cup","metrics":[
+    {"identifier":"cupState","label":"杯子","values":{"PRESENT":"有杯","ABSENT":"无杯","UNKNOWN":"未确定"}},
+    {"identifier":"reminderActive","label":"灯环","values":{"true":"提醒中","false":"未亮"}},
+    {"identifier":"reminderIntervalMinutes","label":"提醒间隔","unit":" 分钟"}
+  ]}
+}

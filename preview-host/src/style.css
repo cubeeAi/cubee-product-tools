@@ -1,0 +1,14 @@
+.cubee-preview {box-sizing:border-box;max-width:700px;margin-inline:auto;color:#222b3a;background:#f2f5f9;font:17px/1.55 system-ui,sans-serif;padding:16px;overflow-wrap:anywhere;--preview-accent:#006b71;--preview-surface:#fff}
+.cubee-preview[data-cui-theme=dark] {background:#10191e;color:#f1f6f8;--preview-accent:#79e1dc;--preview-surface:#1c2a31}
+.cubee-preview .preview-controls,.cubee-preview>nav {display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block-end:12px}
+.cubee-preview .preview-controls strong {margin-inline-end:auto}
+.cubee-preview :is(.preview-controls button,.preview-controls select,nav button,.preview-card,.return) {font:inherit;color:var(--preview-accent);min-height:48px;background:var(--preview-surface);border:none;border-radius:12px;padding:8px 14px;cursor:pointer}
+.cubee-preview>nav button {flex:1}
+.cubee-preview>nav [aria-pressed=true] {background:#006b71;color:#fff}
+.cubee-preview .preview-card {border-radius:24px;text-align:start;width:100%;padding:20px;font-weight:600}
+.cubee-preview .preview-card span {display:block;font-size:16px;font-weight:400;margin-top:12px}
+.cubee-preview>details {margin-top:16px;font-size:14px}
+.cubee-preview>details summary {min-height:48px;line-height:48px;cursor:pointer}
+.cubee-preview>details ol {max-height:180px;overflow:auto}
+.cubee-preview>.product {min-width:0;min-height:160px}
+.cubee-preview>.product>.cui-group {margin-block:12px}

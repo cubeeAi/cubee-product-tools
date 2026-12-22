@@ -1,0 +1,10 @@
+{
+  "name": "lamp",
+  "entry": "src/detail.ts",
+  "permissions": {"read":["power","brightness","tone"],"write":["power","brightness","tone"],"services":[],"events":[]},
+  "capabilities":{"required":[],"optional":[]},
+  "card":{"icon":"lamp","metrics":[
+    {"identifier":"power","label":"电源","values":{"true":"开启","false":"关闭"}},
+    {"identifier":"brightness","label":"亮度","unit":"%"}
+  ]}
+}
