@@ -2,10 +2,12 @@
 
 适用于 Node.js 22.12 及以上版本、npm 和 SDK 2。每个产品在自己的目录中创建、安装、调试和构建。首次创建需要访问 npm。产品模板会固定工具、SDK、组件和预览宿主版本，随后可用 `npm ci` 复现。创建、调试、打包和传输不调用平台写接口。
 
+当前模板从 npm 公共仓库安装 `@cubee-slide/cubee-ui@2.0.0` 和 `@cubee-slide/cubee-product-tools@2.1.1`。产品构建只允许已声明的正式运行依赖，本地文件、链接和开发依赖不能打入产品。
+
 ## 创建台灯
 
 ```sh
-npm exec --package=@cubee-slide/cubee-product-tools@2.1.0 -- cubee-product create my-light --template lamp
+npm exec --package=@cubee-slide/cubee-product-tools@2.1.1 -- cubee-product create my-light --template lamp
 cd my-light
 npm ci
 npm run typecheck

@@ -12,7 +12,7 @@
     "preview":"cubee-product preview"
   },
   "dependencies":{
-    "@cubee-slide/cubee-ui":"1.2.0",
+    "@cubee-slide/cubee-ui":"2.0.0",
     "@cubee-slide/cubee-console-sdk":"2.1.0"
   },
   "devDependencies":{

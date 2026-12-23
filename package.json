@@ -1,6 +1,6 @@
 {
   "name": "@cubee-slide/cubee-product-tools",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Cubee 产品工程创建、调试、制品校验和发布工具",
   "engines": {
     "node": ">=22.12"
