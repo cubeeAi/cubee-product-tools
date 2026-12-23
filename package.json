@@ -15,7 +15,7 @@
     "access": "public"
   },
   "bin": {
-    "cubee-product": "./src/cli.mjs"
+    "cubee-product": "src/cli.mjs"
   },
   "exports": {
     ".": "./src/index.mjs",
