@@ -26,13 +26,50 @@ npm run dev -- --scenario readonly
 | `ack-first` | 回执先到，继续等待上报 |
 | `telemetry-first` | 上报先到，正确处理后续确认 |
 
+## 验证设备消息订阅
+
+页面直接使用 `mount(root, sdk)` 收到的会话。宿主负责接收设备消息，产品代码只需要注册回调。`dev` 和 `preview` 使用内存中的模拟设备，不会连到真实设备。
+
+| 想观察的变化 | 首次读取 | 后续订阅 |
+| --- | --- | --- |
+| 台灯亮度 | `sdk.device.getProperty("brightness")` | [onPropertyChange](https://cubeeai.github.io/cubee-console-sdk/api/interfaces/index.Device#onpropertychange) 收到全部可读属性，包含未变化的属性 |
+| 上线、离线 | `sdk.device.getInfo().online` | [onOnlineChange](https://cubeeai.github.io/cubee-console-sdk/api/interfaces/index.Device#ononlinechange) 收到布尔值 |
+| 设备发出的某类告警 | 无历史回放 | [onEvent](https://cubeeai.github.io/cubee-console-sdk/api/interfaces/index.Device#onevent) 按授权的事件标识监听 |
+| 本次控制请求是否执行成功 | 按已有请求号调用 `sdk.getCommand(reqId)` | [onCommand](https://cubeeai.github.io/cubee-console-sdk/api/interfaces/index.ConsoleSdk#oncommand) 收到带 `reqId` 的进度 |
+
+在台灯模板里点击「放松」可以观察属性变化。如果还要测试设备主动上报的事件，在工程根目录把下面的代码保存为 `messages.mjs`，执行 `node messages.mjs`。这里单独创建了一台允许发送 `alarm` 事件的模拟设备。台灯模板默认的 `permissions.events` 为空。
+
+```js
+import { createMockHost } from "@cubee-slide/cubee-console-sdk/testing"
+
+const host = createMockHost({
+  deviceId: "lamp-1",
+  permissions: { read: ["brightness"], write: [], events: ["alarm"] },
+  telemetry: { brightness: 60 }
+})
+const { device } = host.sdk
+console.log("初始亮度", device.getProperty("brightness"))
+const offValue = device.onPropertyChange(values => console.log("新亮度", values.brightness))
+const offEvent = device.onEvent("alarm", event => console.log("事件", event.eventType))
+try {
+  host.update({ online: true, telemetry: { brightness: 35 } })
+  host.event("lamp-1", "alarm", { eventType: "alarm" })
+} finally {
+  offEvent()
+  offValue()
+  host.dispose()
+}
+```
+
+输出依次是“初始亮度 60”“新亮度 35”“事件 alarm”。`host.update` 和 `host.event` 在这里用来模拟消息，正式页面由宿主调用。页面卸载时在 `mount` 返回的清理函数中取消订阅。真实事件类型需要产品清单和宿主同时授权，未授权的 `onEvent` 会在注册时抛出 `FORBIDDEN`。
+
 ## 复核原包
 
 ```sh
 npm run preview -- --zip dist/my-light-1.0.0.zip --scenario timeout
 ```
 
-`preview` 不重新编译源码，仍可使用本地模拟数据。修改源码后要看到新逻辑，需重新构建并指定新文件。没有对应产品源码时，也可在安装了工具和预览宿主的目录下验收 ZIP。
+`preview` 不重新编译源码，仍可使用本地模拟数据。修改源码后要看到新逻辑，需重新构建并指定新文件。没有对应产品源码时，也可在安装了工具和预览宿主的目录下[验收 ZIP](/commands/package#preview)。
 
 ## 预览宿主
 

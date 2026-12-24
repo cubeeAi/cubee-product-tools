@@ -40,10 +40,37 @@ const full = await readFile(new URL("llms-full.txt", dir), "utf8");
 for (const term of ["快速开始", "本地预览", "构建与验包", "命令参考"]) {
   for (const source of [index, summary, full]) assert.ok(source.includes(term), "索引缺少 " + term);
 }
-// 首页命令和快速开始都应使用当前工具版本，不能把旧包命令随新版站点发布。
+// 首页、快速开始和命令参考都应使用当前工具版本。
 const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 const command = "npm exec --package=" + pkg.name + "@" + pkg.version + " -- cubee-product create my-light --template lamp";
-for (const page of ["index.md", "guide/start.md"]) {
+for (const page of ["index.md", "guide/start.md", "cli.md", "commands/project.md"]) {
   assert.ok((await readFile(new URL(page, dir), "utf8")).includes(command), "创建命令已过期 " + page);
+}
+
+// 逐节检查发布内容，避免索引存在但参数说明或示例没有随页面生成。
+const sections = new Map();
+for (const name of files) {
+  if (!/^(commands|reference)\/[^/]+\.md$/.test(name)) continue;
+  const markdown = await readFile(new URL(name, dir), "utf8");
+  for (const section of markdown.split(/^## /m).slice(1)) {
+    const title = section.split("\n")[0].trim();
+    if (/^\w+$/.test(title)) sections.set(title, section);
+  }
+}
+for (const name of ["create", "dev", "build", "check", "preview", "app", "login", "link", "logout", "upload", "publish", "status", "rollback"]) {
+  const body = sections.get(name) ?? "";
+  const example = body.split("```sh")[1]?.split("```")[0];
+  assert.ok(example?.split(/\s+/).includes(name) && /[\u4e00-\u9fff]/.test(body), "缺少命令说明和示例 " + name);
+}
+// 只检查 package.json 导出的公开入口，包含仅在子路径暴露的工具。
+const exported = new Set();
+for (const path of Object.keys(pkg.exports)) {
+  const entry = await import(pkg.name + path.slice(1));
+  for (const name of Object.keys(entry)) exported.add(name);
+}
+for (const name of [...exported, "refresh"]) {
+  const body = sections.get(name) ?? "";
+  const example = body.split("```js")[1]?.split("```")[0];
+  assert.ok(example?.includes(name) && /[\u4e00-\u9fff]/.test(body), "缺少 API 说明和示例 " + name);
 }
 console.log("文档站发布检查通过，站内链接与资源", links.size);
