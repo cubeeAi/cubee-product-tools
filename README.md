@@ -1,5 +1,7 @@
 # Cubee 产品开发工具
 
+[中文文档站](https://cubeeai.github.io/cubee-product-tools/) · [快速开始](https://cubeeai.github.io/cubee-product-tools/guide/start) · [命令参考](https://cubeeai.github.io/cubee-product-tools/cli) · [控制台 SDK](https://cubeeai.github.io/cubee-console-sdk/) · [Cubee UI](https://cubeeai.github.io/cubee-ui/) · [MIT 许可证](LICENSE)
+
 适用于 Node.js 22.12 及以上版本、npm 和 SDK 2。每个产品在自己的目录中创建、安装、调试和构建。首次创建需要访问 npm。产品模板会固定工具、SDK、组件和预览宿主版本，随后可用 `npm ci` 复现。创建、调试、打包和传输不调用平台写接口。
 
 当前模板从 npm 公共仓库安装 `@cubee-slide/cubee-ui@2.0.0` 和 `@cubee-slide/cubee-product-tools@2.1.1`。产品构建只允许已声明的正式运行依赖，本地文件、链接和开发依赖不能打入产品。
@@ -71,9 +73,13 @@ npm run product -- logout
 
 `npm ci` 后执行 `npm test`。独立预览宿主在 preview-host 中安装测试。台灯示例直接从 templates/lamp 创建，杯垫见 examples/plate。公共构建 API 从包根导入 buildProduct、readZip、writeProduct。浏览器只读清单校验使用子入口 /contract。
 
+文档正文在 `doc/`，交互示例与样式在 `site/`。在仓库根目录运行 `npm run docs:dev` 开发，`npm run docs:build` 检查类型和静态产物，`npm run docs:preview` 预览 `/cubee-product-tools/`。可通过 [llms.txt](https://cubeeai.github.io/cubee-product-tools/llms.txt) 和 [llms-full.txt](https://cubeeai.github.io/cubee-product-tools/llms-full.txt) 读取 Markdown。
+
+GitHub Pages 的 Source 选 GitHub Actions。PR 只验证。推送 `main` 或手动运行 `main` 工作流后，待 Linux 和 Windows 检查均通过，发布 Linux 构建的 `doc_build/`。文档发布不发 npm 包，也不上传或发布产品。
+
 ## 发布设备信息和其他产品页
 
-产品入口仍须导出同步的 `mount(root, sdk)`。台灯模板演示了从同一入口导出 `deviceInfo` 只读分组，详见 [UI 声明](https://github.com/cubeeAi/cubee-ui#readme)。在预览中打开「设置 → 设备信息」，检查在线、离线、只读与缺测场景。
+产品入口仍须导出同步的 `mount(root, sdk)`。台灯模板演示了从同一入口导出 `deviceInfo` 只读分组，详见 [UI 声明](https://cubeeai.github.io/cubee-ui/#guide)。在预览中打开「设置 → 设备信息」，检查在线、离线、只读与缺测场景。
 
 若需自行编排整个页面，在入口导出 `pages`。每个键对应一个同步挂载函数，退出时返回的清理函数必须释放事件和视图。下例可以直接添加到已有的 TypeScript 入口。
 
@@ -91,6 +97,6 @@ export const pages: ProductPages = {
 }
 ```
 
-`pages.deviceInfo` 优先于只读声明，`pages.settings` 优先于设置分组。其他页面如 `pages.effects` 通过设置行 `{type:"productPage",pageId:"effects",label:"光效"}` 打开，或经授权调用 `sdk.system.navigate("product/effects")`。名称只使用字母、数字、下划线和连字符，禁止路径和原型方法名。详见 [SDK 页面契约](https://github.com/cubeeAi/cubee-console-sdk#readme)。
+`pages.deviceInfo` 优先于只读声明，`pages.settings` 优先于设置分组。其他页面如 `pages.effects` 通过设置行 `{type:"productPage",pageId:"effects",label:"光效"}` 打开，或经授权调用 `sdk.system.navigate("product/effects")`。名称只使用字母、数字、下划线和连字符，禁止路径和原型方法名。详见 [SDK 页面契约](https://cubeeai.github.io/cubee-console-sdk/guide/pages)。
 
 页面与样式一同内联到 detail.js，无需新增清单字段。首次接入需要支持该契约的宿主，之后可单独构建、验包并按平台审核流程发布或回选单品 ZIP。旧包、缺失入口和装配失败仍可打开通用设备信息。系统操作由宿主校验，预览只记录模拟结果。

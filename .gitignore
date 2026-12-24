@@ -3,3 +3,5 @@ dist/
 *.tgz
 .cubee/
 *.log
+doc_build/
+.rspress/

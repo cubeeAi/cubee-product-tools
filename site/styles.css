@@ -1,0 +1,128 @@
+/* 与 Cubee UI 和控制台 SDK 站共用雾青视觉，保留 Rspress 的导航和文档交互。 */
+html:root {
+  --rp-font-family-base:"Noto Sans SC",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  --rp-c-bg:#fff;
+  --rp-c-bg-soft:#f2f5f9;
+  --rp-c-text-0:#222b3a;
+  --rp-c-text-1:#222b3a;
+  --rp-c-text-2:#62666d;
+  --rp-c-divider-light:#e3e7ec;
+  --rp-c-brand:#006b71;
+  --rp-c-brand-tint:#e3f5f6;
+  --rp-c-brand-dark:#00585e;
+  --rp-c-brand-light:#008b92;
+}
+html:root.dark {
+  --rp-c-bg:#1c1c1e;
+  --rp-c-bg-soft:#2c2c2e;
+  --rp-c-text-0:#f5f5f7;
+  --rp-c-text-1:#f5f5f7;
+  --rp-c-text-2:#b5b7be;
+  --rp-c-divider-light:#38383a;
+  --rp-c-brand:#91d2da;
+  --rp-c-brand-tint:#17363c;
+  --rp-c-brand-dark:#6ec3ce;
+}
+body { min-width:0; }
+.rp-nav .rp-nav__title__link { font:750 1.25rem/1.2 Inter,var(--rp-font-family-base); letter-spacing:-.04em; }
+.rp-nav .rp-nav__title__logo-image { width:28px; height:auto; }
+.rp-nav :is(.rp-search-button--mobile,.rp-nav-hamburger) { min-width:44px; min-height:44px; }
+.rp-doc { overflow-wrap:anywhere; }
+@media(min-width:769px) {
+  html:root { --rp-sidebar-width:clamp(248px,20vw,288px); }
+}
+@media(min-width:769px) and (max-width:1060px) {
+  .rp-nav .rp-nav__right { gap:8px; }
+  .rp-nav .rp-nav-menu { --rp-nav-menu-item-gap:12px; }
+  .rp-nav .rp-search-button { display:none; }
+  .rp-nav .rp-search-button--mobile { display:flex; }
+}
+
+.tools {
+  --line:1px solid var(--rp-c-divider-light);
+  background:radial-gradient(ellipse 49% 540px at 73% 30%,var(--rp-c-brand-tint),transparent);
+  color:var(--rp-c-text-1); font-size:15px;
+}
+.tools :is(button,a) {
+  display:inline-flex; justify-content:center; align-items:center; gap:8px; min-height:44px;
+  color:inherit; border:none; background:none; cursor:pointer; font-weight:600; text-decoration:none;
+}
+.tools :focus-visible { outline:2px solid var(--rp-c-brand); outline-offset:2px; }
+.tools :is(.hero,.steps) { max-width:1190px; margin:auto; padding-inline:40px; }
+.hero {
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(390px,1fr);
+  align-items:center; gap:36px; padding-block:clamp(46px,8vh,95px);
+}
+.intro h1 { font:800 clamp(3.35rem,6vw,5.4rem)/1.12 Inter,var(--rp-font-family-base); letter-spacing:-.065em; margin:0; }
+.intro em { color:var(--rp-c-brand); font-style:normal; }
+.intro small {
+  font:600 .875rem/1.2 ui-monospace,Consolas,monospace; color:var(--rp-c-brand); background:var(--rp-c-brand-tint);
+  display:inline-block; letter-spacing:0; padding:5px 9px; border-radius:8px; vertical-align:top; margin:.85em 0 0 16px;
+}
+.intro h2 { font-weight:700; font-size:clamp(1.45rem,2.3vw,2rem); margin:20px 0 14px; letter-spacing:-.025em; }
+.intro p { color:var(--rp-c-text-2); font-size:1.06rem; line-height:1.85; margin:0; }
+.actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
+.actions a {
+  font-size:1rem; padding:0 24px; min-height:50px; border-radius:12px;
+  background:var(--rp-c-bg); border:var(--line);
+}
+.actions a:first-child { background:var(--rp-c-brand); color:var(--rp-c-bg); border-color:transparent; }
+.actions a:first-child:hover { background:var(--rp-c-brand-dark); }
+.actions a+a:hover, .steps nav a:hover { border-color:var(--rp-c-brand); }
+.creator {
+  background:var(--rp-c-bg); border:var(--line); border-radius:28px; padding:24px;
+  box-shadow:0 20px 60px -18px rgb(19 76 82 / 22%),0 3px 12px rgb(19 76 82 / 6%);
+}
+.creator-heading,.creator label,.commands>div { display:flex; align-items:center; gap:10px; }
+.creator-heading { justify-content:space-between; }
+.creator-heading strong { font-size:1.125rem; }
+.creator-heading span,.creator p,.steps small { color:var(--rp-c-text-2); font-size:.82rem; }
+.templates { display:flex; gap:10px; margin:18px 0 14px; }
+.templates button { flex:1; border:var(--line); border-radius:12px; }
+.templates button[aria-pressed=true] { background:var(--rp-c-brand-tint); color:var(--rp-c-brand); border-color:currentColor; }
+.creator label { font-weight:600; }
+.creator input {
+  flex:1; margin-left:6px; min-width:0; font:15px ui-monospace,Consolas,monospace;
+  border-radius:10px; padding:0 12px; color:inherit; background:var(--rp-c-bg-soft); border:var(--line); height:44px;
+}
+.creator p { margin:8px 0 18px; }
+.creator label:has([aria-invalid=true])+p { color:#b42332; }
+.dark .creator label:has([aria-invalid=true])+p { color:#ff9ba6; }
+.commands { background:#182d35; border-radius:16px; color:#e3f5f6; font-size:13px; }
+.commands>div { padding:0 16px; border-bottom:1px solid #ffffff26; }
+.commands button { font-size:13px; color:#91d2da; margin-left:auto; padding:0; }
+.commands button:disabled { cursor:default; opacity:.6; }
+.commands pre { margin:0; padding:14px 16px 18px; white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.65 ui-monospace,Consolas,monospace; }
+.commands code { font:inherit; }
+.steps { padding-bottom:56px; }
+.steps h2 { border-top:var(--line); padding:24px 0 16px; font-size:1.25rem; margin:0; }
+.steps nav { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.steps nav a { gap:14px; border:var(--line); padding:20px; border-radius:18px; font-size:1.06rem; }
+.steps i { display:grid; place-items:center; background:var(--rp-c-brand-tint); width:46px; height:46px; border-radius:13px; flex:none; color:var(--rp-c-brand); }
+.steps small { display:block; font-weight:400; margin-top:3px; }
+.steps nav a>svg { margin-left:auto; color:var(--rp-c-text-2); flex:none; }
+@media(max-width:1000px) {
+  .tools :is(.hero,.steps) { padding-inline:24px; }
+  .hero { grid-template-columns:minmax(0,1fr) minmax(350px,1fr); gap:24px; }
+  .intro h1 { font-size:5.4vw; }
+  .steps nav { gap:10px; }
+  .steps nav a { gap:10px; padding:12px; }
+}
+@media(max-width:800px) {
+  .tools :is(.hero,.steps) { max-width:570px; padding-inline:18px; }
+  .hero { grid-template-columns:minmax(0,1fr); padding-block:36px; gap:30px; }
+  .intro h1 { font-size:clamp(2rem,10.8vw,4rem); }
+  .intro small { margin:5px 0 0 8px; font-size:.75rem; }
+  .intro h2 { margin:12px 0 8px; font-size:1.35rem; }
+  .intro p { font-size:.94rem; }
+  .actions { margin-top:22px; gap:10px; }
+  .actions a { padding:0 14px; min-height:46px; font-size:.94rem; }
+  .steps nav { grid-template-columns:1fr; }
+  .creator { padding:16px; border-radius:20px; }
+  .commands pre { font-size:13px; }
+}
+@media(max-width:420px) {
+  .rp-nav { --rp-nav-padding-x:14px; }
+  .creator-heading strong { font-size:1rem; }
+  .templates button { gap:5px; font-size:14px; }
+}

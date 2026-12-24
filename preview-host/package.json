@@ -2,7 +2,8 @@
   "name": "@cubee-slide/cubee-preview-host",
   "version": "2.1.0",
   "description": "Cubee 产品隔离预览器与模拟 SDK",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "homepage": "https://cubeeai.github.io/cubee-product-tools/guide/preview",
   "type": "module",
   "publishConfig": {
     "access": "public"

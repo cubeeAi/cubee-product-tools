@@ -1,5 +1,5 @@
-name: 产品工具与预览宿主
-on: [push, pull_request]
+name: 产品工具、预览宿主与文档站
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -9,8 +9,10 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - run: npm ci
@@ -18,4 +20,27 @@ jobs:
       - run: npm --prefix preview-host ci
       - run: npm --prefix preview-host test
       - run: npm pack --dry-run
+      - run: npm run docs:build
+        if: runner.os == 'Linux'
       - run: node test/consume.mjs
+      - uses: actions/upload-pages-artifact@v4
+        if: runner.os == 'Linux' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: doc_build
+
+  pages:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy
