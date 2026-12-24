@@ -29,7 +29,7 @@
     "@cubee-slide/cubee-console-sdk": "2.1.0",
     "@cubee-slide/cubee-ui": "1.2.0",
     "esbuild": "0.25.12",
-    "jsdom": "26.1.0",
+    "jsdom": "27.4.0",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   }
